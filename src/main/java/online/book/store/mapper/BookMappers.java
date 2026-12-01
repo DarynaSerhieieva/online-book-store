@@ -3,12 +3,16 @@ package online.book.store.mapper;
 import online.book.store.config.MapperConfig;
 import online.book.store.dto.BookDto;
 import online.book.store.dto.CreateBookRequestDto;
+import online.book.store.dto.UpdateBookRequestDto;
 import online.book.store.model.Book;
 import org.mapstruct.Mapper;
+import org.mapstruct.MappingTarget;
 
 @Mapper(config = MapperConfig.class)
 public interface BookMappers {
     BookDto toDto(Book book);
 
     Book toModel(CreateBookRequestDto requestDto);
+
+    void updateBookFromDto(UpdateBookRequestDto requestDto, @MappingTarget Book book);
 }
