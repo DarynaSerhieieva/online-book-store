@@ -44,7 +44,7 @@ databaseChangeLog:
                   type: varchar(255)
 
               - column:
-                  name: cover_imag
+                  name: cover_image
                   type: varchar(255)
 
               - column:

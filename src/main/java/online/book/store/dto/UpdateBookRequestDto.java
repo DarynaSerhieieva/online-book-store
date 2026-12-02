@@ -8,5 +8,5 @@ public record UpdateBookRequestDto(
         String isbn,
         BigDecimal price,
         String description,
-        String coverImag
+        String coverImage
 ) {}

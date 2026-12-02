@@ -8,5 +8,5 @@ public record CreateBookRequestDto(
         String isbn,
         BigDecimal price,
         String description,
-        String coverImag
+        String coverImage
 ) {}
