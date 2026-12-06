@@ -11,6 +11,12 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 @Component
 public class BookSpecificationBuilder implements SpecificationBuilder<Book> {
+    private static final String TITLE = "title";
+    private static final String AUTHOR = "author";
+    private static final String ISBN = "isbn";
+    private static final String FROM_PRICE = "from_price";
+    private static final String TO_PRICE = "to_price";
+
     private final SpecificationProviderManager<Book> bookSpecificationProviderManager;
 
     @Override
@@ -19,32 +25,32 @@ public class BookSpecificationBuilder implements SpecificationBuilder<Book> {
         if (searchParameters.title() != null && !searchParameters.title().isEmpty()) {
             spec = spec.and(
                     bookSpecificationProviderManager
-                            .getSpecificationProvider("title")
+                            .getSpecificationProvider(TITLE)
                             .getSpecification(searchParameters.title())
             );
         }
         if (searchParameters.author() != null && searchParameters.author().length > 0) {
             spec = spec.and(
                     bookSpecificationProviderManager
-                            .getSpecificationProvider("author")
+                            .getSpecificationProvider(AUTHOR)
                             .getSpecification(searchParameters.author())
             );
         }
         if (searchParameters.isbn() != null && !searchParameters.isbn().isEmpty()) {
             spec = spec.and(bookSpecificationProviderManager
-                    .getSpecificationProvider("isbn")
+                    .getSpecificationProvider(ISBN)
                     .getSpecification(searchParameters.isbn())
             );
         }
         if (searchParameters.fromPrice() != null) {
             spec = spec.and(bookSpecificationProviderManager
-                    .getSpecificationProvider("from_price")
+                    .getSpecificationProvider(FROM_PRICE)
                     .getSpecification(searchParameters.fromPrice())
             );
         }
         if (searchParameters.toPrice() != null) {
             spec = spec.and(bookSpecificationProviderManager
-                    .getSpecificationProvider("to_price")
+                    .getSpecificationProvider(TO_PRICE)
                     .getSpecification(searchParameters.toPrice())
             );
         }
