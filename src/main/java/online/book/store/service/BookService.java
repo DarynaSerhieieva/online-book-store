@@ -2,9 +2,9 @@ package online.book.store.service;
 
 import java.util.List;
 import online.book.store.dto.BookDto;
+import online.book.store.dto.BookSearchParametersDto;
 import online.book.store.dto.CreateBookRequestDto;
 import online.book.store.dto.UpdateBookRequestDto;
-import online.book.store.model.BookSearchParameters;
 
 public interface BookService {
     BookDto save(CreateBookRequestDto bookDto);
@@ -17,5 +17,5 @@ public interface BookService {
 
     BookDto update(UpdateBookRequestDto bookDto, Long id);
 
-    List<BookDto> search(BookSearchParameters params);
+    List<BookDto> search(BookSearchParametersDto params);
 }
