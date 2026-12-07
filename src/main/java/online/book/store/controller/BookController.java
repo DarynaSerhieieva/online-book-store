@@ -1,11 +1,12 @@
 package online.book.store.controller;
 
+import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import online.book.store.dto.BookDto;
+import online.book.store.dto.BookSearchParametersDto;
 import online.book.store.dto.CreateBookRequestDto;
 import online.book.store.dto.UpdateBookRequestDto;
-import online.book.store.model.BookSearchParameters;
 import online.book.store.service.BookService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,7 +27,7 @@ public class BookController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public BookDto createBook(@RequestBody CreateBookRequestDto bookDto) {
+    public BookDto createBook(@RequestBody @Valid CreateBookRequestDto bookDto) {
         return bookService.save(bookDto);
     }
 
@@ -41,7 +42,7 @@ public class BookController {
     }
 
     @GetMapping("/search")
-    public List<BookDto> searchBooks(BookSearchParameters searchParameters) {
+    public List<BookDto> searchBooks(@Valid BookSearchParametersDto searchParameters) {
         return bookService.search(searchParameters);
     }
 
@@ -52,7 +53,7 @@ public class BookController {
     }
 
     @PutMapping("/{id}")
-    public BookDto updateBookById(@RequestBody UpdateBookRequestDto bookDto,
+    public BookDto updateBookById(@RequestBody @Valid UpdateBookRequestDto bookDto,
                                   @PathVariable Long id) {
         return bookService.update(bookDto, id);
     }

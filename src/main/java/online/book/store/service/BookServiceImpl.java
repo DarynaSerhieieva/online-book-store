@@ -3,12 +3,12 @@ package online.book.store.service;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import online.book.store.dto.BookDto;
+import online.book.store.dto.BookSearchParametersDto;
 import online.book.store.dto.CreateBookRequestDto;
 import online.book.store.dto.UpdateBookRequestDto;
 import online.book.store.exception.EntityNotFoundException;
 import online.book.store.mapper.BookMapper;
 import online.book.store.model.Book;
-import online.book.store.model.BookSearchParameters;
 import online.book.store.repository.book.BookRepository;
 import online.book.store.repository.book.BookSpecificationBuilder;
 import org.springframework.data.jpa.domain.Specification;
@@ -52,7 +52,7 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public List<BookDto> search(BookSearchParameters params) {
+    public List<BookDto> search(BookSearchParametersDto params) {
         Specification<Book> bookSpecification = bookSpecificationBuilder.build(params);
 
         return bookRepository.findAll(bookSpecification).stream()
