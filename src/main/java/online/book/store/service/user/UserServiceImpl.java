@@ -18,8 +18,9 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponseDto register(UserRegistrationRequestDto requestDto)
             throws RegistrationException {
-        if (userRepository.findByEmail(requestDto.email()).isPresent()) {
-            throw new RegistrationException("Can't register user with this email");
+        if (userRepository.existsByEmail(requestDto.email())) {
+            throw new RegistrationException("Can't register "
+                    + "user with this email " + requestDto.email());
         }
         User user = userRepository.save(userMapper.toModel(requestDto));
 

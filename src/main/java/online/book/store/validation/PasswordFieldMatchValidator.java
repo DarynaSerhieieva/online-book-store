@@ -2,6 +2,7 @@ package online.book.store.validation;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
+import java.util.Objects;
 import online.book.store.dto.user.UserRegistrationRequestDto;
 
 public class PasswordFieldMatchValidator implements
@@ -20,6 +21,6 @@ public class PasswordFieldMatchValidator implements
             return true;
         }
 
-        return password.equals(repeatPassword);
+        return Objects.equals(password, repeatPassword);
     }
 }
