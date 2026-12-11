@@ -1,10 +1,10 @@
-package online.book.store.service;
+package online.book.store.service.book;
 
 import lombok.RequiredArgsConstructor;
-import online.book.store.dto.BookDto;
-import online.book.store.dto.BookSearchParametersDto;
-import online.book.store.dto.CreateBookRequestDto;
-import online.book.store.dto.UpdateBookRequestDto;
+import online.book.store.dto.book.BookDto;
+import online.book.store.dto.book.BookSearchParametersDto;
+import online.book.store.dto.book.CreateBookRequestDto;
+import online.book.store.dto.book.UpdateBookRequestDto;
 import online.book.store.exception.EntityNotFoundException;
 import online.book.store.mapper.BookMapper;
 import online.book.store.model.Book;

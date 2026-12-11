@@ -1,4 +1,4 @@
-package online.book.store.dto;
+package online.book.store.dto.book;
 
 import jakarta.validation.constraints.DecimalMin;
 import java.math.BigDecimal;

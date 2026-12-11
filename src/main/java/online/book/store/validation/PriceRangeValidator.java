@@ -3,7 +3,7 @@ package online.book.store.validation;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import java.math.BigDecimal;
-import online.book.store.dto.BookSearchParametersDto;
+import online.book.store.dto.book.BookSearchParametersDto;
 
 public class PriceRangeValidator implements
         ConstraintValidator<ValidPriceRange, BookSearchParametersDto> {
