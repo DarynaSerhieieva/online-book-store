@@ -1,0 +1,105 @@
+databaseChangeLog:
+  - changeSet:
+      id: insert_users_to_usera_table
+      author: daryna
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: daryna@gmail.com
+
+              - column:
+                  name: password
+                  value: $2a$10$16zFeNbmtE/MImMfAc.ycu0H1zuaIJXWbifHdlLSbp5KG4X8.r9tC
+
+              - column:
+                  name: first_name
+                  value: Daryna
+
+              - column:
+                  name: last_name
+                  value: Kit
+
+              - column:
+                  name: shipping_address
+                  value: San_Bartolome
+
+        - insert:
+            tableName: users_roles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE email = 'daryna@gmail.com')"
+              - column:
+                  name: role_id
+                  valueComputed: "(SELECT id FROM roles WHERE name = 'ADMIN')"
+
+        - insert:
+            tableName: users_roles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE email = 'daryna@gmail.com')"
+              - column:
+                  name: role_id
+                  valueComputed: "(SELECT id FROM roles WHERE name = 'USER')"
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: bob@gmail.com
+
+              - column:
+                  name: password
+                  value: $2a$10$16zFeNbmtE/MImMfAc.ycu0H1zuaIJXWbifHdlLSbp5KG4X8.r9tC
+
+              - column:
+                  name: first_name
+                  value: Bob
+
+              - column:
+                  name: last_name
+                  value: Kit
+
+        - insert:
+            tableName: users_roles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE email = 'bob@gmail.com')"
+              - column:
+                  name: role_id
+                  valueComputed: "(SELECT id FROM roles WHERE name = 'USER')"
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: alice@gmail.com
+
+              - column:
+                  name: password
+                  value: $2a$10$16zFeNbmtE/MImMfAc.ycu0H1zuaIJXWbifHdlLSbp5KG4X8.r9tC
+
+              - column:
+                  name: first_name
+                  value: Alice
+
+              - column:
+                  name: last_name
+                  value: Kit
+
+        - insert:
+            tableName: users_roles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE email = 'alice@gmail.com')"
+              - column:
+                  name: role_id
+                  valueComputed: "(SELECT id FROM roles WHERE name = 'USER')"
