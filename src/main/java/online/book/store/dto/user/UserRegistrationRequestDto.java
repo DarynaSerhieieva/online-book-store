@@ -2,8 +2,6 @@ package online.book.store.dto.user;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
-import java.util.Set;
 import online.book.store.validation.FieldMatch;
 import org.hibernate.validator.constraints.Length;
 
@@ -27,8 +25,5 @@ public record UserRegistrationRequestDto(
 
         @NotBlank
         String lastName,
-        String shippingAddress,
-
-        @NotEmpty
-        Set<Long> roleIds
+        String shippingAddress
 ) {}

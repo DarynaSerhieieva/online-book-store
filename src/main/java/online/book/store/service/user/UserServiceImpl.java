@@ -1,11 +1,8 @@
 package online.book.store.service.user;
 
-import java.util.HashSet;
-import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import online.book.store.dto.user.UserRegistrationRequestDto;
 import online.book.store.dto.user.UserResponseDto;
-import online.book.store.exception.EntityNotFoundException;
 import online.book.store.exception.RegistrationException;
 import online.book.store.mapper.UserMapper;
 import online.book.store.model.Role;
@@ -14,8 +11,10 @@ import online.book.store.repository.role.RoleRepository;
 import online.book.store.repository.user.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
@@ -33,17 +32,7 @@ public class UserServiceImpl implements UserService {
         User user = userMapper.toModel(requestDto);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
-        Set<Role> roles = new HashSet<>(
-                roleRepository.findAllById(requestDto.roleIds())
-        );
-
-        if (roles.size() != requestDto.roleIds().stream()
-                .distinct().count()) {
-            throw new EntityNotFoundException(
-                    "One or more roles were not found"
-            );
-        }
-        user.setRoles(roles);
+        user.getRoles().add(roleRepository.findByName(Role.RoleName.USER));
 
         return userMapper.toDto(userRepository.save(user));
     }
