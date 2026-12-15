@@ -1,5 +1,6 @@
 package online.book.store.service.user;
 
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import online.book.store.dto.user.UserRegistrationRequestDto;
 import online.book.store.dto.user.UserResponseDto;
@@ -17,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
+    private static final Role.RoleName ROLE_USER = Role.RoleName.USER;
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
@@ -32,7 +34,7 @@ public class UserServiceImpl implements UserService {
         User user = userMapper.toModel(requestDto);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
-        user.getRoles().add(roleRepository.findByName(Role.RoleName.USER));
+        user.setRoles(Set.of(roleRepository.findByName(ROLE_USER)));
 
         return userMapper.toDto(userRepository.save(user));
     }
