@@ -1,6 +1,7 @@
 package online.book.store.service.book;
 
 import online.book.store.dto.book.BookDto;
+import online.book.store.dto.book.BookDtoWithoutCategoryIds;
 import online.book.store.dto.book.BookSearchParametersDto;
 import online.book.store.dto.book.CreateBookRequestDto;
 import online.book.store.dto.book.UpdateBookRequestDto;
@@ -19,4 +20,6 @@ public interface BookService {
     BookDto update(UpdateBookRequestDto bookDto, Long id);
 
     Page<BookDto> search(BookSearchParametersDto params, Pageable pageable);
+
+    Page<BookDtoWithoutCategoryIds> getBooksByCategoryId(Long id, Pageable pageable);
 }
