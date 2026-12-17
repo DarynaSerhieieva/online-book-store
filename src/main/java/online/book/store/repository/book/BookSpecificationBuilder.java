@@ -16,6 +16,7 @@ public class BookSpecificationBuilder implements SpecificationBuilder<Book> {
     private static final String ISBN = "isbn";
     private static final String FROM_PRICE = "from_price";
     private static final String TO_PRICE = "to_price";
+    private static final String CATEGORY = "category";
 
     private final SpecificationProviderManager<Book> bookSpecificationProviderManager;
 
@@ -52,6 +53,12 @@ public class BookSpecificationBuilder implements SpecificationBuilder<Book> {
             spec = spec.and(bookSpecificationProviderManager
                     .getSpecificationProvider(TO_PRICE)
                     .getSpecification(searchParameters.toPrice())
+            );
+        }
+        if (searchParameters.category() != null) {
+            spec = spec.and(bookSpecificationProviderManager
+                    .getSpecificationProvider(CATEGORY)
+                    .getSpecification(searchParameters.category())
             );
         }
 

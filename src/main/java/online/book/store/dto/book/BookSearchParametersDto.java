@@ -12,5 +12,6 @@ public record BookSearchParametersDto(
         @DecimalMin("0.0")
         BigDecimal fromPrice,
         @DecimalMin("0.0")
-        BigDecimal toPrice
+        BigDecimal toPrice,
+        String category
 ) {}

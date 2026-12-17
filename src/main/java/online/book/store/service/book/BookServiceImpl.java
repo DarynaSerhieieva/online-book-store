@@ -1,31 +1,41 @@
 package online.book.store.service.book;
 
+import java.util.List;
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import online.book.store.dto.book.BookDto;
+import online.book.store.dto.book.BookDtoWithoutCategoryIds;
 import online.book.store.dto.book.BookSearchParametersDto;
 import online.book.store.dto.book.CreateBookRequestDto;
 import online.book.store.dto.book.UpdateBookRequestDto;
 import online.book.store.exception.EntityNotFoundException;
 import online.book.store.mapper.BookMapper;
 import online.book.store.model.Book;
+import online.book.store.model.Category;
 import online.book.store.repository.book.BookRepository;
 import online.book.store.repository.book.BookSpecificationBuilder;
+import online.book.store.service.category.CategoryService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class BookServiceImpl implements BookService {
     private final BookRepository bookRepository;
     private final BookMapper bookMapper;
     private final BookSpecificationBuilder bookSpecificationBuilder;
+    private final CategoryService categoryService;
 
     @Override
     public BookDto save(CreateBookRequestDto bookDto) {
-        Book book = bookRepository.save(bookMapper.toModel(bookDto));
-        return bookMapper.toDto(book);
+        Book book = bookMapper.toModel(bookDto);
+        setCategoriesToBook(book, bookDto.categoryIds());
+
+        return bookMapper.toDto(bookRepository.save(book));
     }
 
     @Override
@@ -46,7 +56,9 @@ public class BookServiceImpl implements BookService {
     @Override
     public BookDto update(UpdateBookRequestDto bookDto, Long id) {
         Book book = getBookOrThrow(id);
+        setCategoriesToBook(book, bookDto.categoryIds());
         bookMapper.updateBookFromDto(bookDto, book);
+
         return bookMapper.toDto(bookRepository.save(book));
     }
 
@@ -58,9 +70,21 @@ public class BookServiceImpl implements BookService {
                 .map(bookMapper::toDto);
     }
 
+    @Override
+    public Page<BookDtoWithoutCategoryIds> getBooksByCategoryId(Long id, Pageable pageable) {
+        return bookRepository.findAllByCategories_Id(id, pageable)
+                .map(bookMapper::toDtoWithoutCategories);
+    }
+
     private Book getBookOrThrow(Long id) {
         return bookRepository.findById(id).orElseThrow(
                 () -> new EntityNotFoundException("Can't find book by id: " + id)
         );
+    }
+
+    private void setCategoriesToBook(Book book, List<Long> ids) {
+        Set<Category> categories = categoryService
+                .getCategoriesByIds(ids);
+        book.setCategories(categories);
     }
 }
