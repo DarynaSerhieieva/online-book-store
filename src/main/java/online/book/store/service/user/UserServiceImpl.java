@@ -7,8 +7,10 @@ import online.book.store.dto.user.UserResponseDto;
 import online.book.store.exception.RegistrationException;
 import online.book.store.mapper.UserMapper;
 import online.book.store.model.Role;
+import online.book.store.model.ShoppingCart;
 import online.book.store.model.User;
 import online.book.store.repository.role.RoleRepository;
+import online.book.store.repository.shoppingcart.ShoppingCartRepository;
 import online.book.store.repository.user.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -23,6 +25,7 @@ public class UserServiceImpl implements UserService {
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
     private final RoleRepository roleRepository;
+    private final ShoppingCartRepository shoppingCartRepository;
 
     @Override
     public UserResponseDto register(UserRegistrationRequestDto requestDto)
@@ -36,6 +39,12 @@ public class UserServiceImpl implements UserService {
 
         user.setRoles(Set.of(roleRepository.findByName(ROLE_USER)));
 
-        return userMapper.toDto(userRepository.save(user));
+        User savedUser = userRepository.save(user);
+
+        ShoppingCart shoppingCart = new ShoppingCart();
+        shoppingCart.setUser(savedUser);
+        shoppingCartRepository.save(shoppingCart);
+
+        return userMapper.toDto(savedUser);
     }
 }
