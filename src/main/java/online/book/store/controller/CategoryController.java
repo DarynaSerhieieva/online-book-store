@@ -64,6 +64,7 @@ public class CategoryController {
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Delete category by id")
     @PreAuthorize("hasRole('ADMIN')")
     public void deleteCategory(@PathVariable Long id) {

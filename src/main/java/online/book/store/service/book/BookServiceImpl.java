@@ -23,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class BookServiceImpl implements BookService {
     private final BookRepository bookRepository;
     private final BookMapper bookMapper;
@@ -30,7 +31,6 @@ public class BookServiceImpl implements BookService {
     private final CategoryService categoryService;
 
     @Override
-    @Transactional
     public BookDto save(CreateBookRequestDto bookDto) {
         Book book = bookMapper.toModel(bookDto);
         setCategoriesToBook(book, bookDto.categoryIds());
@@ -39,13 +39,11 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public BookDto findById(Long id) {
         return bookMapper.toDto(getBookOrThrow(id));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Page<BookDto> findAll(Pageable pageable) {
         return bookRepository.findAll(pageable).map(bookMapper::toDto);
     }
@@ -56,7 +54,6 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    @Transactional
     public BookDto update(UpdateBookRequestDto bookDto, Long id) {
         Book book = getBookOrThrow(id);
         setCategoriesToBook(book, bookDto.categoryIds());
@@ -66,7 +63,6 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Page<BookDto> search(BookSearchParametersDto params, Pageable pageable) {
         Specification<Book> bookSpecification = bookSpecificationBuilder.build(params);
 

@@ -1,17 +1,17 @@
 databaseChangeLog:
   - changeSet:
-      id: create-book-category-table
+      id: create-books_categories-table
       author: daryna
       changes:
         - createTable:
-            tableName: book_category
+            tableName: books_categories
             columns:
               - column:
                   name: book_id
                   type: bigint
                   constraints:
                     nullable: false
-                    foreignKeyName: fk_book_category_book
+                    foreignKeyName: fk_books_categories_book
                     references: books(id)
 
               - column:
@@ -19,10 +19,10 @@ databaseChangeLog:
                   type: bigint
                   constraints:
                     nullable: false
-                    foreignKeyName: fk_book_category_catgory
+                    foreignKeyName: fk_books_categories_catgory
                     references: categories(id)
 
         - addPrimaryKey:
-            tableName: book_category
+            tableName: books_categories
             columnNames: book_id, category_id
-            constraintName: pk_book_category
+            constraintName: pk_books_categories
