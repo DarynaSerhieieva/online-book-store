@@ -4,11 +4,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import online.book.store.dto.cartitem.CartItemDto;
 import online.book.store.dto.cartitem.CartItemRequestDto;
 import online.book.store.dto.cartitem.UpdateCartItemRequestDto;
 import online.book.store.dto.shoppingcart.ShoppingCartDto;
-import online.book.store.service.cartitem.CartItemService;
 import online.book.store.service.shoppingcart.ShoppingCartService;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -30,7 +28,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class ShoppingCartController {
     private final ShoppingCartService shoppingCartService;
-    private final CartItemService cartItemService;
 
     @GetMapping
     @Operation(summary = "Retrieve user's shopping cart")
@@ -42,20 +39,20 @@ public class ShoppingCartController {
     @PostMapping
     @Operation(summary = "Add book to the shopping cart")
     @PreAuthorize("hasRole('USER')")
-    public CartItemDto addItemToCart(
+    public ShoppingCartDto addItemToCart(
             @Valid @RequestBody CartItemRequestDto requestDto,
             Authentication authentication) {
-        return cartItemService.addItemToCart(requestDto, authentication.getName());
+        return shoppingCartService.addItemToCart(requestDto, authentication.getName());
     }
 
     @PutMapping("/items/{cartItemId}")
     @Operation(summary = "Update quantity of a book in the shopping cart")
     @PreAuthorize("hasRole('USER')")
-    public CartItemDto updateCartItemQuantity(
+    public ShoppingCartDto updateCartItemQuantity(
             @Valid @RequestBody UpdateCartItemRequestDto requestDto,
             @PathVariable Long cartItemId,
             Authentication authentication) {
-        return cartItemService.updateCartItemQuantity(
+        return shoppingCartService.updateCartItemQuantity(
                 requestDto.quantity(),
                 cartItemId,
                 authentication.getName()
@@ -68,6 +65,6 @@ public class ShoppingCartController {
     @PreAuthorize("hasRole('USER')")
     public void deleteCartItem(@PathVariable Long cartItemId,
                                Authentication authentication) {
-        cartItemService.deleteCartItem(cartItemId, authentication.getName());
+        shoppingCartService.deleteCartItem(cartItemId, authentication.getName());
     }
 }

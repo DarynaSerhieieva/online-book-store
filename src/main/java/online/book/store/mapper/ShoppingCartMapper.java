@@ -6,10 +6,11 @@ import online.book.store.model.ShoppingCart;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-@Mapper(config = MapperConfig.class)
+@Mapper(config = MapperConfig.class,
+        uses = CartItemMapper.class)
 public interface ShoppingCartMapper {
 
     @Mapping(target = "userId", source = "user.id")
-    @Mapping(target = "cartItems", ignore = true)
+    @Mapping(target = "cartItems", source = "cartItems", qualifiedByName = "toCartItemDto")
     ShoppingCartDto toDto(ShoppingCart shoppingCart);
 }
