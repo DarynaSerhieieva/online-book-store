@@ -48,23 +48,6 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         return shoppingCartMapper.toDto(shoppingCart);
     }
 
-    private Optional<CartItem> findCartItem(ShoppingCart shoppingCart, Long bookId) {
-        return shoppingCart.getCartItems()
-                .stream()
-                .filter(item -> item.getBook().getId().equals(bookId))
-                .findFirst();
-    }
-
-    private void addNewCartItem(ShoppingCart shoppingCart, CartItemRequestDto requestDto) {
-        Book book = bookService.getBookOrThrow(requestDto.bookId());
-
-        CartItem cartItem = cartItemMapper.toModel(requestDto);
-        cartItem.setBook(book);
-
-        shoppingCart.addCartItem(cartItem);
-        cartItemRepository.save(cartItem);
-    }
-
     @Override
     public ShoppingCartDto updateCartItemQuantity(int quantity, Long cartItemId, String email) {
         ShoppingCart shoppingCart = findShoppingCart(email);
@@ -89,6 +72,23 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         ShoppingCart shoppingCart = new ShoppingCart();
         shoppingCart.setUser(user);
         shoppingCartRepository.save(shoppingCart);
+    }
+
+    private Optional<CartItem> findCartItem(ShoppingCart shoppingCart, Long bookId) {
+        return shoppingCart.getCartItems()
+                .stream()
+                .filter(item -> item.getBook().getId().equals(bookId))
+                .findFirst();
+    }
+
+    private void addNewCartItem(ShoppingCart shoppingCart, CartItemRequestDto requestDto) {
+        Book book = bookService.getBookOrThrow(requestDto.bookId());
+
+        CartItem cartItem = cartItemMapper.toModel(requestDto);
+        cartItem.setBook(book);
+
+        shoppingCart.addCartItem(cartItem);
+        cartItemRepository.save(cartItem);
     }
 
     private CartItem getCartItemById(Long cartItemId, ShoppingCart shoppingCart) {
