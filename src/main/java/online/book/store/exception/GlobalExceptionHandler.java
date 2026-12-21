@@ -61,6 +61,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(body);
     }
 
+    @ExceptionHandler(EmptyShoppingCartException.class)
+    public ResponseEntity<Map<String, Object>> handleEmptyShoppingCart(
+            EmptyShoppingCartException ex
+    ) {
+        Map<String, Object> body = getResponseBody(
+                "Shopping cart is empty."
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+    }
+
     private Map<String, Object> getResponseBody(Object error) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("timestamp", LocalDateTime.now());
