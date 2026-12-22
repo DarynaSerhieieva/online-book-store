@@ -65,9 +65,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleEmptyShoppingCart(
             EmptyShoppingCartException ex
     ) {
-        Map<String, Object> body = getResponseBody(
-                "Shopping cart is empty."
-        );
+        Map<String, Object> body = getResponseBody(ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
     }
 
