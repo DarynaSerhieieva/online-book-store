@@ -1,9 +1,7 @@
 package online.book.store.service.shoppingcart;
 
-import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import online.book.store.dto.cartitem.CartItemRequestDto;
 import online.book.store.dto.shoppingcart.ShoppingCartDto;
@@ -82,15 +80,6 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Can't find shopping cart by email: " + email)
                 );
-    }
-
-    @Override
-    public void clearShoppingCart(ShoppingCart shoppingCart) {
-        Set<CartItem> items = new HashSet<>(shoppingCart.getCartItems());
-
-        for (CartItem item : items) {
-            shoppingCart.removeCartItem(item);
-        }
     }
 
     private Optional<CartItem> findCartItem(ShoppingCart shoppingCart, Long bookId) {

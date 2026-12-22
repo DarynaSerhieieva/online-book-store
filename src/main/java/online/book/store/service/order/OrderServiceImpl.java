@@ -30,7 +30,6 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 @Transactional
 public class OrderServiceImpl implements OrderService {
-    private static final Status DEFAULT_ORDER_STATUS = Status.PENDING;
     private final OrderRepository orderRepository;
     private final OrderItemRepository orderItemRepository;
     private final ShoppingCartService shoppingCartService;
@@ -44,19 +43,16 @@ public class OrderServiceImpl implements OrderService {
         Set<CartItem> cartItems = shoppingCart.getCartItems();
         if (cartItems.isEmpty()) {
             throw new EmptyShoppingCartException(
-                    "Can't create an order from an empty shopping cart."
+                    "Can't create an order for user with email: " + email
+                            + ". The shopping cart is empty."
             );
         }
 
         User user = userService.getUserByEmail(email);
-        if (user.getShippingAddress() == null
-                || user.getShippingAddress().isBlank()) {
-            user.setShippingAddress(shippingAddress);
-        }
 
         Order order = createOrderFromCart(shippingAddress, user, cartItems);
 
-        shoppingCartService.clearShoppingCart(shoppingCart);
+        shoppingCart.clearCart();
 
         return orderMapper.toDto(order);
     }
@@ -102,7 +98,7 @@ public class OrderServiceImpl implements OrderService {
     private Order createOrderFromCart(String shippingAddress, User user, Set<CartItem> cartItems) {
         Order order = new Order();
         order.setUser(user);
-        order.setStatus(DEFAULT_ORDER_STATUS);
+        order.setStatus(Status.PENDING);
         order.setOrderDate(LocalDateTime.now());
 
         Set<OrderItem> orderItems = cartItems.stream()

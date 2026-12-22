@@ -17,6 +17,4 @@ public interface ShoppingCartService {
     void createShoppingCart(User user);
 
     ShoppingCart findShoppingCart(String email);
-
-    void clearShoppingCart(ShoppingCart shoppingCart);
 }
