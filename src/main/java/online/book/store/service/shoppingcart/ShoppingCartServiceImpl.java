@@ -74,6 +74,14 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         shoppingCartRepository.save(shoppingCart);
     }
 
+    @Override
+    public ShoppingCart findShoppingCart(String email) {
+        return shoppingCartRepository.findByUserEmail(email)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Can't find shopping cart by email: " + email)
+                );
+    }
+
     private Optional<CartItem> findCartItem(ShoppingCart shoppingCart, Long bookId) {
         return shoppingCart.getCartItems()
                 .stream()
@@ -98,12 +106,5 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
                         () -> new EntityNotFoundException(
                                 "Can't find cart item with this id: " + cartItemId
                         ));
-    }
-
-    private ShoppingCart findShoppingCart(String email) {
-        return shoppingCartRepository.findByUserEmail(email)
-                .orElseThrow(() -> new EntityNotFoundException(
-                        "Can't find shopping cart by email: " + email)
-                );
     }
 }

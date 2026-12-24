@@ -51,4 +51,9 @@ public class ShoppingCart {
             cartItem.setShoppingCart(null);
         }
     }
+
+    public void clearCart() {
+        cartItems.forEach(item -> item.setShoppingCart(null));
+        cartItems.clear();
+    }
 }

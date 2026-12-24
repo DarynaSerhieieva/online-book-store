@@ -2,6 +2,7 @@ package online.book.store.service.shoppingcart;
 
 import online.book.store.dto.cartitem.CartItemRequestDto;
 import online.book.store.dto.shoppingcart.ShoppingCartDto;
+import online.book.store.model.ShoppingCart;
 import online.book.store.model.User;
 
 public interface ShoppingCartService {
@@ -14,4 +15,6 @@ public interface ShoppingCartService {
     void deleteCartItem(Long cartItemId, String email);
 
     void createShoppingCart(User user);
+
+    ShoppingCart findShoppingCart(String email);
 }

@@ -4,6 +4,7 @@ import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import online.book.store.dto.user.UserRegistrationRequestDto;
 import online.book.store.dto.user.UserResponseDto;
+import online.book.store.exception.EntityNotFoundException;
 import online.book.store.exception.RegistrationException;
 import online.book.store.mapper.UserMapper;
 import online.book.store.model.Role;
@@ -42,5 +43,12 @@ public class UserServiceImpl implements UserService {
         shoppingCartService.createShoppingCart(savedUser);
 
         return userMapper.toDto(savedUser);
+    }
+
+    @Override
+    public User getUserByEmail(String email) {
+        return userRepository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException(
+                "Can't find user with email: " + email)
+        );
     }
 }
